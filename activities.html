@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W4T1NHPQ9T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-W4T1NHPQ9T");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f4fe" />
+    <title data-i18n="meta.activities.title">25-26 年度紀事｜活動</title>
+    <meta
+      name="description"
+      content="收錄 2025.06 至 2026.06 的年度活動，包含日期、照片與活動紀錄。"
+      data-i18n-attr="content:meta.activities.description"
+    />
+    <link rel="canonical" href="https://victoriac1122.github.io/rotary-25-26/activities/" />
+    <link rel="icon" type="image/png" sizes="64x64" href="../favicon/favicon64.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="2025-26 年度活動紀錄" />
+    <meta property="og:description" content="收錄 2025.06 至 2026.06 的年度活動、照片與活動紀錄。" />
+    <meta property="og:url" content="https://victoriac1122.github.io/rotary-25-26/activities/" />
+    <meta property="og:image" content="https://victoriac1122.github.io/rotary-25-26/assets/photos/june-2026-handover-group-photo.jpg" />
+    <meta property="og:image:alt" content="2026 年雙北交接典禮大合照" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="page-activities">
+    <a class="skip-link" href="#top" data-i18n="common.skipLink">直接前往主要內容</a>
+    <div class="page-aura page-aura-left" aria-hidden="true"></div>
+    <div class="page-aura page-aura-right" aria-hidden="true"></div>
+    <div class="page-gridline" aria-hidden="true"></div>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">25-26</span>
+          <span class="brand-copy">
+            <strong data-i18n="common.brand.title">年度紀事</strong>
+            <span data-i18n="common.brand.subtitle">詠文・婉華</span>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <nav class="topbar-nav" aria-label="頁面導覽" data-i18n-attr="aria-label:common.nav.aria">
+            <a href="index.html" data-i18n="common.nav.home">首頁</a>
+            <a href="activities/" aria-current="page" data-i18n="common.nav.activities">活動頁</a>
+            <a href="leaders/" data-i18n="common.nav.leaders">會長介紹</a>
+            <a href="handbook/" data-i18n="common.nav.handbook">手冊</a>
+          </nav>
+
+          <button class="lang-toggle" type="button" data-language-toggle>
+            <span class="lang-toggle-option" data-language-option="zh-TW" data-i18n="common.language.zhShort">
+              繁中
+            </span>
+            <span class="lang-toggle-divider" aria-hidden="true">/</span>
+            <span class="lang-toggle-option" data-language-option="en" data-i18n="common.language.enShort">
+              EN
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <main id="top" class="page-main" tabindex="-1">
+        <section class="archive-head" id="archive">
+          <div class="archive-copy">
+            <p class="eyebrow" data-i18n="activities.archive.eyebrow">年度時間軸</p>
+            <h1 class="archive-title" data-i18n="activities.archive.title">2025.06 — 2026.06 年度活動</h1>
+            <p class="archive-intro" data-i18n="activities.archive.intro">
+              從 2025.06 到 2026.06，活動沿著時間排開。名稱與日期以交接典禮手冊為準，11 月三場例會也各自收錄。
+            </p>
+          </div>
+
+          <div class="archive-actions">
+            <div class="filter-chips" id="filterChips" aria-label="活動類別篩選" data-i18n-attr="aria-label:activities.archive.filterAria"></div>
+            <p class="filter-hint" data-i18n="activities.archive.filterHint">左右滑動可切換活動類別</p>
+            <p class="archive-note" id="resultsNote" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </section>
+
+        <section class="event-grid" id="eventGrid"></section>
+      </main>
+    </div>
+
+    <div class="detail-modal" id="detailModal" hidden>
+      <div class="detail-backdrop" data-close-modal="true"></div>
+
+      <section
+        class="detail-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="detailTitle"
+        aria-describedby="detailSummary"
+        tabindex="-1"
+      >
+        <button
+          class="detail-close"
+          id="detailClose"
+          type="button"
+          aria-label="關閉詳情"
+          data-i18n="common.detail.close"
+          data-i18n-attr="aria-label:common.detail.closeAria"
+        >
+          關閉
+        </button>
+
+        <div class="detail-scroll">
+          <article class="detail-article">
+            <header class="detail-article-header">
+              <div class="detail-meta">
+                <p class="detail-kicker" id="detailKicker"></p>
+                <h2 id="detailTitle"></h2>
+                <p class="detail-summary" id="detailSummary"></p>
+              </div>
+            </header>
+
+            <div class="detail-hero" id="detailHero"></div>
+
+            <div class="detail-body">
+              <div class="detail-reading-layout">
+                <div class="detail-main">
+                  <section class="detail-activities" id="detailActivities" hidden>
+                    <div class="detail-section-head">
+                      <p class="eyebrow" data-i18n="common.detail.activitiesEyebrow">活動紀錄</p>
+                      <h3 data-i18n="common.detail.activitiesTitle">行程與內容</h3>
+                    </div>
+                    <div class="activity-block-grid" id="detailActivityBlocks"></div>
+                  </section>
+
+                  <section class="detail-gallery">
+                    <div class="detail-section-head">
+                      <p class="eyebrow" data-i18n="common.detail.photosEyebrow">活動相簿</p>
+                      <h3 data-i18n="common.detail.photosTitle">現場照片</h3>
+                    </div>
+                    <div class="gallery-grid" id="detailGallery"></div>
+                  </section>
+                </div>
+
+                <aside
+                  class="detail-aside"
+                  aria-label="活動資訊與連結"
+                  data-i18n-attr="aria-label:common.detail.infoAria"
+                >
+                  <div class="detail-info" id="detailInfo"></div>
+                  <div class="detail-tags" id="detailTags"></div>
+                  <div class="detail-links" id="detailLinks"></div>
+                </aside>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <script src="i18n-data.js"></script>
+    <script src="i18n.js"></script>
+    <script src="activity-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
