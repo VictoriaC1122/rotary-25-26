@@ -33,7 +33,11 @@ async function syncRoutePage(rootDir, page) {
   const targetPath = path.join(rootDir, page.target);
   const targetDir = path.dirname(targetPath);
   const sourceMarkup = await readFile(sourcePath, "utf8");
-  const targetMarkup = injectBaseHref(sourceMarkup);
+  // A base element also changes fragment-only links. Keep skip links on this page.
+  const targetMarkup = injectBaseHref(sourceMarkup).replaceAll(
+    'href="#',
+    `href="${path.dirname(page.target)}/#`,
+  );
 
   await mkdir(targetDir, { recursive: true });
   await writeFile(targetPath, targetMarkup);

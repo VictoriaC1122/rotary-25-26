@@ -69,9 +69,10 @@ for (const filePath of htmlFiles) {
   });
 }
 
-const scriptSource = read("script.js");
-for (const match of scriptSource.matchAll(/(?:^|[^\w.])t\("([^"]+)"/g)) {
-  translationKeys.add(match[1]);
+for (const file of ["script.js", "handbook-reader.js", "viewer.js", "i18n.js"]) {
+  for (const match of read(file).matchAll(/["']((?:common|activities|handbook|leaders|home)\.[\w.]+)["']/g)) {
+    if (!match[1].endsWith(".html")) translationKeys.add(match[1]);
+  }
 }
 
 const missingKeys = [];
