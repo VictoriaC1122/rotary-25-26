@@ -1,6 +1,6 @@
 (() => {
   const DEFAULT_LANGUAGE = "zh-TW";
-  const SUPPORTED_LANGUAGES = Object.freeze(["zh-TW", "en"]);
+  const SUPPORTED_LANGUAGES = Object.freeze(["zh-TW", "en", ...Object.keys(window.ACTIVITY_FORMATS || {})]);
 
   const STATUS_LABELS = Object.freeze({
     photo: localized("活動相片", "Photos"),
@@ -39,6 +39,7 @@
     return Object.freeze({
       "zh-TW": zhTw,
       en,
+      ...window.ACTIVITY_TRANSLATIONS?.[en],
     });
   }
 
@@ -116,15 +117,14 @@
     const keys = Object.keys(value);
 
     return (
-      keys.length === SUPPORTED_LANGUAGES.length &&
-      SUPPORTED_LANGUAGES.every((language) => language in value) &&
+      "zh-TW" in value && "en" in value &&
       keys.every((key) => SUPPORTED_LANGUAGES.includes(key))
     );
   }
 
   function resolveLocalizedValue(value, language) {
     if (isLocalizedValue(value)) {
-      return value[language] ?? value[DEFAULT_LANGUAGE];
+      return value[language] ?? value.en;
     }
 
     if (Array.isArray(value)) {
@@ -142,6 +142,8 @@
   }
 
   function createFrameCountLabel(count, language) {
+    const format = window.ACTIVITY_FORMATS?.[language];
+    if (format) return format.photos.replace("{count}", count);
     return language === "en" ? `${count} photos` : `${count} 張照片`;
   }
 
@@ -151,7 +153,8 @@
     const statusLabel = resolveLocalizedValue(STATUS_LABELS[event.visualMode], language);
     const dateLabel = event.date || label;
     const pages = event.handbookEnd ? event.handbookPage + "–" + event.handbookEnd : event.handbookPage;
-    const availability = language === "en"
+    const format = window.ACTIVITY_FORMATS?.[language];
+    const availability = format ? format.bookLink.replace("{page}", pages) : language === "en"
       ? (event.handbookEnd ? "Handbook, pages " : "Handbook, page ") + pages
       : "交接手冊第 " + pages + " 頁";
 

@@ -77,7 +77,9 @@ for (const file of ["script.js", "handbook-reader.js", "viewer.js", "i18n.js"]) 
 
 const missingKeys = [];
 
-for (const language of ["zh-TW", "en"]) {
+const languages = i18nContext.window.SITE_I18N_CONFIG.languages;
+if (new Set(languages).size !== 10) throw Error("Expected ten distinct languages");
+for (const language of languages) {
   const dictionary = translations[language] || {};
 
   for (const key of translationKeys) {
@@ -91,7 +93,14 @@ const dataContext = {
   window: {},
 };
 
-vm.runInNewContext(read("activity-data.js"), dataContext);
+vm.runInNewContext(read("activity-locales.js"), dataContext);
+vm.runInNewContext(read("activity-data.js").replace("function localized(zhTw, en) {", `function localized(zhTw, en) {
+  if (!window.ACTIVITY_TRANSLATIONS[en]) throw new Error("Missing event translation for " + en);`), dataContext);
+for (const [source, dict] of Object.entries(dataContext.window.ACTIVITY_TRANSLATIONS)) {
+  for (const lang of languages.slice(2)) {
+    if (!dict[lang]?.trim()) missingKeys.push(lang + " " + source);
+  }
+}
 const archive = dataContext.window.ACTIVITY_ARCHIVE_DATA;
 
 function collectArchiveIssues(language) {
@@ -152,23 +161,25 @@ function collectArchiveIssues(language) {
   return issues;
 }
 
-const zhIssues = collectArchiveIssues("zh-TW");
-const enIssues = collectArchiveIssues("en");
-
-if (missingKeys.length || zhIssues.length || enIssues.length) {
-  console.error(
-    JSON.stringify(
-      {
-        missingKeys,
-        zhIssues,
-        enIssues,
-      },
-      null,
-      2,
-    ),
-  );
+const issues = languages.flatMap(language =>
+  collectArchiveIssues(language).map(issue => language + ":" + issue)
+);
+if (languages.join() !== archive.languages.join()) issues.push("Missing archive locale");
+vm.runInNewContext(read("handbook-text.js"), dataContext);
+const documents = dataContext.window.HANDBOOK_TEXT;
+for (const language of languages) {
+  const pages = documents[language];
+  if (!pages || Object.keys(pages).length !== 26) throw Error("Missing reading content in " + language);
+  for (const n of Object.keys(documents["zh-TW"])) {
+    const page = pages[n];
+    if (!page?.title || !page.lines.length || page.lines.some(line => !line.trim())) {
+      issues.push(language + " page " + n);
+    }
+  }
+}
+if (missingKeys.length || issues.length) {
+  console.error(JSON.stringify({ missingKeys, issues }, null, 2));
   process.exit(1);
 }
 
-console.log(`Checked ${translationKeys.size} translation keys across HTML and JS.`);
-console.log("Localized activity data looks complete for zh-TW and en.");
+console.log(`Checked ${translationKeys.size} interface keys, 15 events and ${Object.keys(dataContext.window.ACTIVITY_TRANSLATIONS).length} strings in ${languages.length} languages.`);

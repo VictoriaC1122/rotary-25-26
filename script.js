@@ -25,6 +25,7 @@ const refs = {
   detailActivityBlocks: document.getElementById("detailActivityBlocks"),
   detailInfo: document.getElementById("detailInfo"),
   detailLinks: document.getElementById("detailLinks"),
+  jumpStory: document.querySelector(".jump-story"),
   jumpGallery: document.querySelector(".jump-gallery"),
   detailGallerySection: document.getElementById("detailGallerySection"),
   detailGallery: document.getElementById("detailGallery"),
@@ -113,6 +114,10 @@ function getDetailInfoItems(event) {
   ].filter((item) => item.value);
 }
 
+function preview(src) {
+  return src.replace("assets/photos/", "assets/mobile/").replace(/\.(jpg|png)$/, ".webp");
+}
+
 function renderVisual(cover, title, options = {}) {
   const { lazy = true } = options;
 
@@ -122,7 +127,7 @@ function renderVisual(cover, title, options = {}) {
     return `
       <img
         ${className}
-        src="${escapeHtml(cover.src)}"
+        src="${escapeHtml(options.large ? cover.src : preview(cover.src))}"
         alt="${escapeHtml(cover.alt || title)}"
         loading="${lazy ? "lazy" : "eager"}"
         decoding="async"
@@ -180,20 +185,22 @@ function eventDate(event) {
 function renderEventCard(event, index) {
   const category = getArchive().filterById.get(event.categories[0]);
   const date = eventDate(event);
+  const href = escapeHtml(location.pathname + location.search + "#" + event.id);
   return `
     <article class="event-card">
-      <a href="${escapeHtml(location.pathname + location.search)}#${escapeHtml(event.id)}"
+      <div class="card-cover">
+        ${renderVisual(event.cover, event.title, { lazy: index > 2 })}
+        <a href="${href}/album" class="card-frames" data-event-id="${escapeHtml(event.id)}" data-album
+           aria-haspopup="dialog" aria-label="${escapeHtml(t("common.detail.photosTitle") + " · " + event.title + " · " + event.frameCountLabel)}">
+          <span class="icon icon-photo" aria-hidden="true"></span>
+          <span>${escapeHtml(event.frameCountLabel)}</span>
+        </a>
+      </div>
+      <a class="story-link" href="${href}"
         aria-label="${escapeHtml(t("common.archive.card.openAria", { label: event.label, title: event.title }))}"
         aria-haspopup="dialog" data-event-id="${escapeHtml(event.id)}">
-        <div class="card-cover">
-          ${renderVisual(event.cover, event.title, { lazy: index > 2 })}
-          <span class="card-frames">
-            <span class="icon icon-photo" aria-hidden="true"></span>
-            ${escapeHtml(event.frameCountLabel)}
-          </span>
-        </div>
         <div class="card-body">
-          <p class="card-date">${escapeHtml(date)}<span>${escapeHtml(category.label)}</span></p>
+          <p class="card-date"><bdi dir="ltr">${escapeHtml(date)}</bdi><span>${escapeHtml(category.label)}</span></p>
           <h2>${escapeHtml(event.title)}<span class="icon icon-diagonal" aria-hidden="true"></span></h2>
           <p class="card-excerpt">${escapeHtml(event.subtitle)}</p>
         </div>
@@ -325,7 +332,7 @@ function renderGalleryItem(item, index) {
       <figure class="gallery-item">
         <button type="button" data-photo="${index}" aria-haspopup="dialog">
         <img
-          src="${escapeHtml(item.src)}"
+          src="${escapeHtml(preview(item.src))}"
           alt="${escapeHtml(item.alt)}"
           loading="lazy"
           decoding="async"
@@ -343,7 +350,7 @@ function renderGalleryItem(item, index) {
           controls
           playsinline
           preload="none"
-          ${item.poster ? `poster="${escapeHtml(item.poster)}"` : ""}
+          ${item.poster ? `poster="${escapeHtml(preview(item.poster))}"` : ""}
          aria-label="${escapeHtml(item.alt || item.caption || "")}"
         >
           <source src="${escapeHtml(item.src)}" type="video/mp4" />
@@ -407,14 +414,31 @@ function populateDetail(event) {
   renderDetailActivities(event);
   renderOptionalRegion(refs.detailLinks, renderDetailLinks(event));
   renderOptionalRegion(refs.detailGallery, renderList(event.gallery, renderGalleryItem));
-  if (refs.jumpGallery) refs.jumpGallery.hidden = !event.gallery.length;
+  refs.jumpGallery.hidden = !event.gallery.length;
+  document.querySelector("#albumCount").textContent = event.gallery.length;
   if (refs.detailGallerySection) {
     refs.detailGallerySection.hidden = !event.gallery.length;
   }
   renderDetailInfo(event);
 }
 
-function openDetail(eventId, triggerElement = document.activeElement) {
+function setSection(album, updateUrl = true) {
+  const wasAlbum = refs.detailPanel.classList.contains("is-gallery");
+  if (updateUrl) {
+    if (wasAlbum === album) return;
+    state.offsets[Number(wasAlbum)] = refs.detailScroll.scrollTop;
+    const hash = "#" + state.activeEventId + (album ? "/album" : "");
+    history.replaceState(history.state, "", location.pathname + location.search + hash);
+  }
+  refs.detailGallery.querySelectorAll("video").forEach(video => video.pause());
+  refs.detailPanel.classList.toggle("is-gallery", album);
+  refs.jumpGallery.setAttribute("aria-pressed", String(album));
+  refs.jumpStory.setAttribute("aria-pressed", String(!album));
+  refs.detailGallerySection.hidden = !album;
+  refs.detailScroll.scrollTop = state.offsets[Number(album)];
+}
+
+function openDetail(eventId, triggerElement = document.activeElement, album = false) {
   if (!hasDetailView) {
     return;
   }
@@ -430,8 +454,9 @@ function openDetail(eventId, triggerElement = document.activeElement) {
   populateDetail(event);
 
   setModalOpen(true);
-  refs.detailScroll.scrollTop = 0;
-  refs.detailClose.focus();
+  state.offsets = [0, 0];
+  setSection(album, false);
+  refs.detailClose.focus({ preventScroll: true });
 }
 
 function getActiveCardElement() {
@@ -439,7 +464,7 @@ function getActiveCardElement() {
     return null;
   }
 
-  return refs.grid.querySelector(`[data-event-id="${state.activeEventId}"]`);
+  return refs.grid.querySelector(`.story-link[data-event-id="${state.activeEventId}"]`);
 }
 
 function dismissDetail() {
@@ -468,9 +493,14 @@ function closeDetail() {
 }
 
 function syncDetailFromUrl() {
-  const id = location.hash.slice(1);
+  const [id, section] = location.hash.slice(1).split("/");
+  if (state.activeEventId === id && !refs.detailModal.hidden) {
+    setSection(section === "album");
+    return;
+  }
   if (getEventById(id)) {
-    openDetail(id, refs.grid.querySelector(`[data-event-id="${id}"]`));
+    const album = section === "album";
+    openDetail(id, refs.grid.querySelector(`${album ? ".card-frames" : ".story-link"}[data-event-id="${id}"]`), album);
   } else {
     dismissDetail();
   }
@@ -498,7 +528,7 @@ function handleCardClick(event) {
   if (!card || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
   event.preventDefault();
   history.pushState({ fromArchive: true }, "", card.href);
-  openDetail(card.dataset.eventId, card);
+  openDetail(card.dataset.eventId, card, card.hasAttribute("data-album"));
 }
 
 function handleModalClick(event) {
@@ -513,7 +543,14 @@ function handleModalClick(event) {
   const selected = gallery[trigger.dataset.photo] || cover;
   if (!photos.some((photo) => photo.src === selected.src)) photos.unshift(selected);
   refs.detailGallery.querySelectorAll("video").forEach((video) => video.pause());
-  window.openViewer(photos, photos.findIndex((photo) => photo.src === selected.src));
+  const first = photos.findIndex((photo) => photo.src === selected.src);
+  window.openViewer(photos.map(photo => ({ ...photo, thumb: preview(photo.src) })), first, (last) => {
+    if (last === first || !trigger.hasAttribute("data-photo") || refs.detailModal.hidden) return;
+    const position = gallery.findIndex(item => item.src === photos[last].src);
+    const target = refs.detailGallery.querySelector(`[data-photo="${position}"]`);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "nearest" });
+  });
 }
 
 function getModalFocusableElements() {
@@ -521,7 +558,7 @@ function getModalFocusableElements() {
     refs.detailPanel.querySelectorAll(
       'a[href], button:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])',
     ),
-  ).filter((element) => !element.hidden && element.getAttribute("aria-hidden") !== "true");
+  ).filter((element) => element.getClientRects().length && !element.hidden && element.getAttribute("aria-hidden") !== "true");
 }
 
 function trapModalFocus(event) {
@@ -574,6 +611,7 @@ function rerenderLocalizedContent() {
 
     if (event) {
       populateDetail(event);
+      setSection(refs.detailPanel.classList.contains("is-gallery"), false);
     }
   }
 }
@@ -588,10 +626,18 @@ function bindEvents() {
     window.addEventListener("popstate", syncDetailFromUrl);
     refs.detailModal.addEventListener("click", handleModalClick);
     refs.detailClose.addEventListener("click", closeDetail);
-    refs.jumpGallery?.addEventListener("click", () => {
-      refs.detailGallerySection.focus({ preventScroll: true });
-      refs.detailGallerySection.scrollIntoView({ block: "start" });
-    });
+    refs.jumpGallery.addEventListener("click", () => setSection(true));
+    refs.jumpStory.addEventListener("click", () => setSection(false));
+    refs.detailGallery.addEventListener("load", ({ target }) => {
+      if (target.matches("img") && target.naturalHeight > target.naturalWidth) {
+        target.closest("figure").classList.add("tall");
+      }
+    }, true);
+    refs.detailGallery.addEventListener("play", ({ target }) => {
+      refs.detailGallery.querySelectorAll("video").forEach(video => {
+        if (target !== video) video.pause();
+      });
+    }, true);
   }
 
   window.addEventListener("keydown", handleWindowKeydown);

@@ -89,32 +89,36 @@
     });
   }
 
-  function syncLanguageToggle() {
-    document.querySelectorAll("[data-language-toggle]").forEach((button) => {
-      const nextLanguage = currentLanguage === "zh-TW" ? "en" : "zh-TW";
-      const ariaKey =
-        nextLanguage === "en"
-          ? "common.language.switchToEnglish"
-          : "common.language.switchToChinese";
-
-      button.setAttribute("aria-label", t(ariaKey));
-      button.setAttribute("title", t(ariaKey));
-      button.dataset.languageNext = nextLanguage;
-
-      button.querySelectorAll("[data-language-option]").forEach((option) => {
-        const isCurrent = option.dataset.languageOption === currentLanguage;
-        option.classList.toggle("is-current", isCurrent);
-        option.setAttribute("aria-current", isCurrent ? "true" : "false");
-      });
+  const codes = { "zh-TW": "繁中", en: "EN", es: "ES", fr: "FR", pt: "PT", ru: "RU", hi: "हि", bn: "বাং", ar: "عربي", ur: "اردو" };
+  const fonts = {
+    hi: "Noto+Sans+Devanagari", bn: "Noto+Sans+Bengali",
+    ar: "Noto+Sans+Arabic", ur: "Noto+Naskh+Arabic"
+  };
+  const loaded = new Set();
+  function syncLanguageSelect() {
+    document.querySelectorAll("[data-language-select]").forEach(select => {
+      select.value = currentLanguage;
     });
+    document.querySelectorAll("[data-language-code]").forEach(label => {
+      label.textContent = codes[currentLanguage];
+    });
+    const family = fonts[currentLanguage];
+    if (family && !loaded.has(family) && document.head) {
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "https://fonts.googleapis.com/css2?family=" + family + ":wght@400;500;600;700&display=swap";
+      document.head.append(css);
+      loaded.add(family);
+    }
   }
 
   function applyTranslations(root = document) {
-    document.documentElement.lang = currentLanguage === "zh-TW" ? "zh-Hant" : "en";
+    document.documentElement.lang = currentLanguage === "zh-TW" ? "zh-Hant" : currentLanguage;
+    document.documentElement.dir = ["ar", "ur"].includes(currentLanguage) ? "rtl" : "ltr";
     document.documentElement.dataset.language = currentLanguage;
     translateText(root);
     translateAttributes(root);
-    syncLanguageToggle();
+    syncLanguageSelect();
   }
 
   function setLanguage(language) {
@@ -139,14 +143,8 @@
   }
 
   function bindEvents() {
-    document.addEventListener("click", (event) => {
-      const toggle = event.target.closest("[data-language-toggle]");
-
-      if (!toggle) {
-        return;
-      }
-
-      setLanguage(currentLanguage === "zh-TW" ? "en" : "zh-TW");
+    document.addEventListener("change", (event) => {
+      if (event.target.matches("[data-language-select]")) setLanguage(event.target.value);
     });
   }
 

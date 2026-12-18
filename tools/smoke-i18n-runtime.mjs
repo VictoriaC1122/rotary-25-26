@@ -63,21 +63,14 @@ function createHarness(initialStorage = {}) {
   const attrElement = createElement({
     dataset: { i18nAttr: "content:meta.home.description" },
   });
-  const zhOption = createElement({
-    dataset: { languageOption: "zh-TW", i18n: "common.language.zhShort" },
-  });
-  const enOption = createElement({
-    dataset: { languageOption: "en", i18n: "common.language.enShort" },
-  });
-  const toggle = createElement({
-    options: [zhOption, enOption],
-  });
-
+  const select = createElement({ dataset: { i18nAttr: "aria-label:common.language.label" } });
+  const code = createElement();
   const selectorMap = new Map([
-    ["[data-i18n]", [textElement, zhOption, enOption]],
+    ["[data-i18n]", [textElement]],
     ["[data-i18n-html]", [htmlElement]],
-    ["[data-i18n-attr]", [attrElement]],
-    ["[data-language-toggle]", [toggle]],
+    ["[data-i18n-attr]", [attrElement, select]],
+    ["[data-language-select]", [select]],
+    ["[data-language-code]", [code]],
   ]);
 
   const document = {
@@ -120,9 +113,8 @@ function createHarness(initialStorage = {}) {
     textElement,
     htmlElement,
     attrElement,
-    toggle,
-    zhOption,
-    enOption,
+    select,
+    code,
     document,
   };
 }
@@ -141,7 +133,7 @@ assert(
   firstRun.attrElement.getAttribute("content")?.includes("2025-26 年度中華扶輪獎學生聯誼會北區與新北區"),
   "default meta description should be Chinese",
 );
-assert(firstRun.zhOption.classList.contains("is-current"), "zh-TW option should start active");
+assert(firstRun.select.value === "zh-TW", "zh-TW option should start active");
 
 firstRun.context.window.siteI18n.setLanguage("en");
 
@@ -156,8 +148,15 @@ assert(
   "meta description should switch to English",
 );
 assert(firstRun.storage.get("rotary-25-26-language") === "en", "selected language should persist to localStorage");
-assert(firstRun.enOption.classList.contains("is-current"), "English option should become active");
-assert(firstRun.toggle.getAttribute("aria-label") === "Switch to Traditional Chinese", "toggle aria label should describe the next language");
+assert(firstRun.select.value === "en" && firstRun.code.textContent === "EN", "English option should become active");
+assert(firstRun.select.getAttribute("aria-label") === "Language", "The selector needs a localized label");
+for (const language of firstRun.context.window.siteI18n.languages) {
+  firstRun.context.window.siteI18n.setLanguage(language);
+  const direction = ["ar", "ur"].includes(language) ? "rtl" : "ltr";
+  assert(firstRun.document.documentElement.dir === direction, "Incorrect direction for " + language);
+  assert(firstRun.select.value === language, "Selector out of sync");
+  assert(firstRun.code.textContent, "Missing language code");
+}
 
 const secondRun = createHarness({
   "rotary-25-26-language": "en",

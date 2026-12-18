@@ -31,8 +31,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=20261219-edition2" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&amp;display=swap" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="styles.css?v=20261219-mobile1" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Noto+Serif+TC:wght@600;700&amp;display=swap" media="print" onload="this.media='all'" />
   </head>
   <body class="page-home">
     <a class="skip-link" href="#top" data-i18n="common.skipLink">直接前往主要內容</a>
@@ -52,12 +52,22 @@
             <a href="leaders/" data-i18n="common.nav.leaders">會長介紹</a>
             <a href="handbook/" data-i18n="common.nav.handbook">交接手冊</a>
           </nav>
-          <button class="lang-toggle" type="button" data-language-toggle>
+          <label class="lang-toggle">
             <span class="icon icon-globe" aria-hidden="true"></span>
-            <span data-language-option="zh-TW">繁中</span>
-            <span aria-hidden="true">/</span>
-            <span data-language-option="en">EN</span>
-          </button>
+            <span data-language-code aria-hidden="true">繁中</span>
+            <select data-language-select aria-label="語言" data-i18n-attr="aria-label:common.language.label" dir="ltr">
+              <option value="zh-TW" lang="zh-Hant">繁體中文</option>
+              <option value="en" lang="en">English</option>
+              <option value="es" lang="es">Español</option>
+              <option value="fr" lang="fr">Français</option>
+              <option value="pt" lang="pt">Português</option>
+              <option value="ru" lang="ru">Русский</option>
+              <option value="hi" lang="hi">हिन्दी</option>
+              <option value="bn" lang="bn">বাংলা</option>
+              <option value="ar" lang="ar" dir="rtl">العربية</option>
+              <option value="ur" lang="ur" dir="rtl">اردو</option>
+            </select>
+          </label>
         </div>
       </header>
 
@@ -65,8 +75,8 @@
         <section class="cover">
           <div class="wrap cover-layout">
             <div class="cover-copy">
-              <p class="kicker" lang="en" data-i18n="home.hero.eyebrow">Annual Review</p>
-              <h1><span class="edition">2025<span class="dash">–</span>26</span><span class="cover-title" data-i18n="home.hero.title">年度紀事</span></h1>
+              <p class="kicker" data-i18n="home.hero.eyebrow">Annual Review</p>
+              <h1><span class="edition" dir="ltr">2025<span class="dash">–</span>26</span><span class="cover-title" data-i18n="home.hero.title">年度紀事</span></h1>
               <p class="districts" data-i18n="common.chapters">北區分會 × 新北區分會</p>
               <div class="actions">
                 <a class="primary" href="activities/"><span data-i18n="home.hero.actions.primary">看全年活動</span><span class="icon icon-arrow" aria-hidden="true"></span></a>
@@ -77,28 +87,28 @@
             <div class="showcase" role="region" aria-label="年度影像精選" data-i18n-attr="aria-label:home.feature.aria">
               <div class="slides" aria-live="polite" aria-atomic="true">
                 <a class="slide" href="activities/#2026-06">
-                  <span class="slide-image"><img src="assets/photos/june-2026-handover-group-photo.jpg" alt="2026 年雙北交接典禮大合照" data-i18n-attr="alt:home.feature.handoverAlt" fetchpriority="high" width="1800" height="1199" /></span>
+                  <span class="slide-image"><img src="assets/photos/june-2026-handover-group-photo.jpg" srcset="assets/mobile/june-2026-handover-group-photo.webp 720w, assets/photos/june-2026-handover-group-photo.jpg 1600w" sizes="(max-width: 720px) min(94vw, 350px), 48vw" alt="2026 年雙北交接典禮大合照" data-i18n-attr="alt:home.feature.handoverAlt" fetchpriority="high" width="1800" height="1199" /></span>
                   <span class="caption"><time datetime="2026-06-27">2026.06.27</time><span data-i18n="home.feature.handover">雙北交接典禮</span><span class="icon icon-diagonal" aria-hidden="true"></span></span>
                 </a>
                 <a class="slide" href="activities/#2026-04" hidden>
-                  <span class="slide-image"><img src="assets/photos/annual-2026-04-07.jpg" alt="獎學生在沙灘上撿拾垃圾" data-i18n-attr="alt:home.feature.beachAlt" loading="lazy" /></span>
+                  <span class="slide-image"><img src="assets/photos/annual-2026-04-07.jpg" srcset="assets/mobile/annual-2026-04-07.webp 720w, assets/photos/annual-2026-04-07.jpg 1600w" sizes="(max-width: 720px) min(94vw, 350px), 48vw" alt="獎學生在沙灘上撿拾垃圾" data-i18n-attr="alt:home.feature.beachAlt" loading="lazy" /></span>
                   <span class="caption"><time datetime="2026-04-11">2026.04.11</time><span data-i18n="home.feature.beach">淨灘公益沙排例會</span><span class="icon icon-diagonal" aria-hidden="true"></span></span>
                 </a>
                 <a class="slide" href="activities/#2026-02" hidden>
-                  <span class="slide-image"><img src="assets/photos/annual-2026-02-01.jpg" alt="新舊獎學生在小迎新交流" data-i18n-attr="alt:home.feature.welcomeAlt" loading="lazy" /></span>
+                  <span class="slide-image"><img src="assets/photos/annual-2026-02-01.jpg" srcset="assets/mobile/annual-2026-02-01.webp 720w, assets/photos/annual-2026-02-01.jpg 1600w" sizes="(max-width: 720px) min(94vw, 350px), 48vw" alt="新舊獎學生在小迎新交流" data-i18n-attr="alt:home.feature.welcomeAlt" loading="lazy" /></span>
                   <span class="caption"><time datetime="2026-02-07">2026.02.07</time><span data-i18n="home.feature.welcome">北區與新北區聯合小迎新</span><span class="icon icon-diagonal" aria-hidden="true"></span></span>
                 </a>
                 <a class="slide" href="activities/#2025-12" hidden>
-                  <span class="slide-image"><img src="assets/photos/annual-2025-12-13.jpg" alt="在廚房準備送給街友的餐點" data-i18n-attr="alt:home.feature.mealsAlt" loading="lazy" /></span>
+                  <span class="slide-image"><img src="assets/photos/annual-2025-12-13.jpg" srcset="assets/mobile/annual-2025-12-13.webp 720w, assets/photos/annual-2025-12-13.jpg 1600w" sizes="(max-width: 720px) min(94vw, 350px), 48vw" alt="在廚房準備送給街友的餐點" data-i18n-attr="alt:home.feature.mealsAlt" loading="lazy" /></span>
                   <span class="caption"><time datetime="2025-12-13">2025.12.13</time><span data-i18n="home.feature.meals">街友送餐公益服務</span><span class="icon icon-diagonal" aria-hidden="true"></span></span>
                 </a>
                 <a class="slide" href="activities/#2026-01" hidden>
-                  <span class="slide-image"><img src="assets/photos/annual-2026-01-01.jpg" alt="獎學生在頒獎典禮上合影" data-i18n-attr="alt:home.feature.awardsAlt" loading="lazy" /></span>
+                  <span class="slide-image"><img src="assets/photos/annual-2026-01-01.jpg" srcset="assets/mobile/annual-2026-01-01.webp 720w, assets/photos/annual-2026-01-01.jpg 1600w" sizes="(max-width: 720px) min(94vw, 350px), 48vw" alt="獎學生在頒獎典禮上合影" data-i18n-attr="alt:home.feature.awardsAlt" loading="lazy" /></span>
                   <span class="caption"><time datetime="2026-01-17">2026.01.17</time><span data-i18n="home.feature.awards">頒獎典禮</span><span class="icon icon-diagonal" aria-hidden="true"></span></span>
                 </a>
               </div>
               <div class="slide-controls" hidden>
-                <span class="position" aria-hidden="true"><span id="slideNumber">01</span><span class="progress"></span>05</span>
+                <span class="position" dir="ltr" aria-hidden="true"><span id="slideNumber">01</span><span class="progress"></span>05</span>
                 <button type="button" class="circle prev" data-move="-1" aria-label="上一張" data-i18n-attr="aria-label:common.previous"><span class="icon icon-arrow" aria-hidden="true"></span></button>
                 <button type="button" class="circle next" data-move="1" aria-label="下一張" data-i18n-attr="aria-label:common.next"><span class="icon icon-arrow" aria-hidden="true"></span></button>
               </div>
@@ -109,12 +119,12 @@
         <section class="wrap chapters" aria-labelledby="chapter-title">
           <div class="section-title">
             <h2 id="chapter-title" data-i18n="home.portal.title">年刊目錄</h2>
-            <span lang="en">Chapters</span>
+            <span data-i18n="home.portal.eyebrow">Chapters</span>
           </div>
           <div class="chapter-grid">
             <a href="activities/" class="chapter">
               <div class="chapter-art activities-art">
-                <img src="assets/photos/annual-2026-04-07.jpg" alt="獎學生在沙灘上撿拾垃圾" data-i18n-attr="alt:home.feature.beachAlt" loading="lazy" />
+                <img src="assets/photos/annual-2026-04-07.jpg" srcset="assets/mobile/annual-2026-04-07.webp 720w, assets/photos/annual-2026-04-07.jpg 1600w" sizes="(max-width: 720px) min(94vw, 350px), 48vw" alt="獎學生在沙灘上撿拾垃圾" data-i18n-attr="alt:home.feature.beachAlt" loading="lazy" />
               </div>
               <div class="chapter-info">
                 <span class="folio" aria-hidden="true">01</span>
@@ -125,7 +135,7 @@
             </a>
             <a href="leaders/" class="chapter">
               <div class="chapter-art leaders-art">
-                <img src="assets/photos/june-2026-handover-bell.jpg" alt="洪婉華與鄭詠文在交接典禮敲鐘" data-i18n-attr="alt:leaders.feature.alt" loading="lazy" />
+                <img src="assets/photos/june-2026-handover-bell.jpg" srcset="assets/mobile/june-2026-handover-bell.webp 720w, assets/photos/june-2026-handover-bell.jpg 1600w" sizes="(max-width: 720px) min(94vw, 350px), 48vw" alt="洪婉華與鄭詠文在交接典禮敲鐘" data-i18n-attr="alt:leaders.feature.alt" loading="lazy" />
               </div>
               <div class="chapter-info">
                 <span class="folio" aria-hidden="true">02</span>
@@ -151,15 +161,15 @@
 
       <footer>
         <div class="wrap">
-          <span><span data-i18n="common.brand.title">中華扶輪獎學生聯誼會</span><span class="edition-note" lang="en">2025–26 Annual Review</span></span>
+          <span><span data-i18n="common.brand.title">中華扶輪獎學生聯誼會</span><span class="edition-note" data-i18n="common.edition">2025–26 Annual Review</span></span>
           <a href="#start" class="back-top"><span data-i18n="common.top">回到頂端</span><span class="icon icon-up" aria-hidden="true"></span></a>
         </div>
       </footer>
     </div>
 
-    <script src="navigation.js?v=20261219-edition2"></script>
-    <script src="i18n-data.js?v=20261219-edition2"></script>
-    <script src="i18n.js?v=20261219-edition2"></script>
-    <script src="cover.js?v=20261219-edition2"></script>
+    <script src="navigation.js?v=20261219-mobile1"></script>
+    <script src="i18n-data.js?v=20261219-mobile1"></script>
+    <script src="i18n.js?v=20261219-mobile1"></script>
+    <script src="cover.js?v=20261219-mobile1"></script>
   </body>
 </html>
